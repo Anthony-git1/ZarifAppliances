@@ -1,0 +1,222 @@
+[
+  {
+    "categorySlug": "refrigerators",
+    "name_ar": "ثلاجة كريازي 2 درج",
+    "brand": "Krypton",
+    "description_ar": "ثلاجة موفرة للطاقة مع تبريد فعال وتصميم عصري",
+    "images": [],
+    "attributes": {
+      "الحجم": "600L",
+      "اللون": "أبيض"
+    },
+    "variants": [
+      {
+        "sku": "KRY-FRIDGE-001",
+        "color": "أبيض",
+        "capacity": "600L",
+        "price": 850000,
+        "compareAtPrice": 950000,
+        "stockQty": 5,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "refrigerators",
+    "name_ar": "ثلاجة إينوكس 3 درج",
+    "brand": "Inox",
+    "description_ar": "ثلاجة فضي مع تقنية حفظ الطعام المتقدمة",
+    "images": [],
+    "attributes": {
+      "الحجم": "650L",
+      "اللون": "فضي"
+    },
+    "variants": [
+      {
+        "sku": "INX-FRIDGE-002",
+        "color": "فضي",
+        "capacity": "650L",
+        "price": 920000,
+        "compareAtPrice": 1050000,
+        "stockQty": 3,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "washing-machines",
+    "name_ar": "غسالة بيكو 7 كجم",
+    "brand": "Beko",
+    "description_ar": "غسالة أوتوماتيك بكفاءة عالية",
+    "images": [],
+    "attributes": {
+      "السعة": "7 كجم",
+      "النوع": "أمامي"
+    },
+    "variants": [
+      {
+        "sku": "BKO-WASH-003",
+        "color": "أبيض",
+        "capacity": "7kg",
+        "price": 450000,
+        "compareAtPrice": 520000,
+        "stockQty": 8,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "washing-machines",
+    "name_ar": "غسالة آريستون 8 كجم",
+    "brand": "Ariston",
+    "description_ar": "غسالة توشيبا مع تكنولوجيا توفير المياه",
+    "images": [],
+    "attributes": {
+      "السعة": "8 كجم",
+      "النوع": "أمامي"
+    },
+    "variants": [
+      {
+        "sku": "ARS-WASH-004",
+        "color": "أبيض",
+        "capacity": "8kg",
+        "price": 480000,
+        "compareAtPrice": 550000,
+        "stockQty": 6,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "air-conditioners",
+    "name_ar": "مكيف فريش 1.5 حصان",
+    "brand": "Fresh",
+    "description_ar": "مكيف هواء بارد وبارد وموفر للطاقة",
+    "images": [],
+    "attributes": {
+      "الحجم": "1.5 حصان",
+      "النوع": "شباك"
+    },
+    "variants": [
+      {
+        "sku": "FRS-AC-005",
+        "color": "أبيض",
+        "capacity": "1.5HP",
+        "price": 650000,
+        "compareAtPrice": 750000,
+        "stockQty": 4,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "air-conditioners",
+    "name_ar": "مكيف يورك 2 حصان",
+    "brand": "York",
+    "description_ar": "مكيف انفرتر بكفاءة تبريد عالية",
+    "images": [],
+    "attributes": {
+      "الحجم": "2 حصان",
+      "النوع": "سبليت"
+    },
+    "variants": [
+      {
+        "sku": "YRK-AC-006",
+        "color": "أبيض",
+        "capacity": "2HP",
+        "price": 850000,
+        "compareAtPrice": 950000,
+        "stockQty": 2,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "ovens",
+    "name_ar": "فرن كهربائي بيكو 60 لتر",
+    "brand": "Beko",
+    "description_ar": "فرن كهربائي مع مروحة تقليب الهواء",
+    "images": [],
+    "attributes": {
+      "السعة": "60L",
+      "الطاقة": "2000W"
+    },
+    "variants": [
+      {
+        "sku": "BKO-OVEN-007",
+        "color": "أسود",
+        "capacity": "60L",
+        "price": 320000,
+        "compareAtPrice": 380000,
+        "stockQty": 7,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "ovens",
+    "name_ar": "فرن مايكروويف إينوكس 25 لتر",
+    "brand": "Inox",
+    "description_ar": "فرن مايكروويف ديجيتال مع عدة وظائف",
+    "images": [],
+    "attributes": {
+      "السعة": "25L",
+      "النوع": "مايكروويف"
+    },
+    "variants": [
+      {
+        "sku": "INX-MICRO-008",
+        "color": "أسود",
+        "capacity": "25L",
+        "price": 180000,
+        "compareAtPrice": 220000,
+        "stockQty": 10,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "fans",
+    "name_ar": "مروحة شرقية 18 بوصة",
+    "brand": "Sharqia",
+    "description_ar": "مروحة أرضية بقوة عالية وسهلة الاستخدام",
+    "images": [],
+    "attributes": {
+      "الحجم": "18 بوصة",
+      "النوع": "أرضية"
+    },
+    "variants": [
+      {
+        "sku": "SHR-FAN-009",
+        "color": "أسود",
+        "capacity": "18in",
+        "price": 95000,
+        "compareAtPrice": 120000,
+        "stockQty": 15,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "fans",
+    "name_ar": "مروحة سقفية بيكو 4 شفرة",
+    "brand": "Beko",
+    "description_ar": "مروحة سقف بتصميم عصري وهادئة",
+    "images": [],
+    "attributes": {
+      "عدد الشفرات": "4",
+      "النوع": "سقفية"
+    },
+    "variants": [
+      {
+        "sku": "BKO-CFAN-010",
+        "color": "أبيض",
+        "capacity": "4blades",
+        "price": 220000,
+        "compareAtPrice": 280000,
+        "stockQty": 9,
+        "status": "active"
+      }
+    ]
+  }
+]
