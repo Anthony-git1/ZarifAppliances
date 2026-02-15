@@ -22,11 +22,6 @@ export default function Home() {
 
   return (
     <div className="home">
-      <header className="header">
-        <h1>{t('companyName')}</h1>
-        <p>{language === 'ar' ? 'تصفح أحدث الأجهزة الكهربائية' : 'Browse the latest home appliances'}</p>
-      </header>
-
       <main>
         <section className="categories-section">
           <h2>{t('categories')}</h2>
