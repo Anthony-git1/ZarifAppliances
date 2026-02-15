@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
+import BackButton from './BackButton';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState([]);
   const navigate = useNavigate();
+  const location = useLocation();
   const { language, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
@@ -29,6 +31,8 @@ export default function Navbar() {
     setMenuOpen(false);
   };
 
+  const showBackButton = location.pathname !== '/';
+
   return (
     <>
       {/* Main Navbar */}
@@ -36,6 +40,7 @@ export default function Navbar() {
         <div className="navbar-container">
           {/* Left Section: Logo + Location */}
           <div className="navbar-left">
+            {showBackButton && <BackButton />}
             <Link to="/" className="navbar-logo">
               <span className="logo-brand">ZARIF</span>
             </Link>
@@ -108,11 +113,10 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
-      </header>
 
-      {/* Categories Navigation Bar */}
-      <nav className="navbar-categories">
-        <div className="navbar-container">
+        {/* Categories Navigation Bar */}
+        <div className="navbar-categories">
+          <div className="navbar-container">
           <button
             className="categories-menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -137,7 +141,8 @@ export default function Navbar() {
             ))}
           </div>
         </div>
-      </nav>
+        </div>
+      </header>
 
       {/* Mobile Sidebar Menu */}
       {menuOpen && (

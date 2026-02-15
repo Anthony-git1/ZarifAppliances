@@ -1,7 +1,6 @@
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
-import BackButton from '../components/BackButton';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function ProductList() {
@@ -51,10 +50,6 @@ export default function ProductList() {
 
   return (
     <div className="product-list-page">
-      <div className="page-container">
-        <BackButton />
-      </div>
-
       <header className="header">
         <h1>{t('products')}</h1>
       </header>

@@ -1,7 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import BackButton from '../components/BackButton';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -35,10 +34,6 @@ export default function ProductDetail() {
 
   return (
     <div className="product-detail-page">
-      <div className="page-container">
-        <BackButton />
-      </div>
-
       <main className="product-detail">
         <section className="images">
           {product.images && product.images.length > 0 ? (
