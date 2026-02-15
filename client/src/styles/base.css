@@ -709,77 +709,60 @@ a {
 }
 
 /* ============================================
-   MODERN NAVBAR - Clean & Minimal
+   REFINED NAVBAR - BTECH Style with Dark Green Theme
    ============================================ */
 
 /* Main Navbar */
 .navbar {
   background: #ffffff;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e0e0e0;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 1rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
+  gap: 2rem;
 }
 
-/* Left: Hamburger + Logo */
+/* Left: Logo + Location */
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
   flex-shrink: 0;
-}
-
-.navbar-hamburger {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin: 0;
-  color: #333;
-}
-
-.navbar-hamburger span {
-  width: 24px;
-  height: 2.5px;
-  background: #333;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.navbar-hamburger:hover span {
-  background: #2d6a4f;
 }
 
 .navbar-logo {
   text-decoration: none;
-  color: #333;
-  font-size: 0;
-  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
-.logo-text {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: #333;
+.logo-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1b4332;
+  letter-spacing: 1px;
 }
 
-.navbar-logo:hover .logo-text {
-  color: #2d6a4f;
+.navbar-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.navbar-location svg {
+  color: #1b4332;
 }
 
 /* Center: Search Bar */
@@ -787,18 +770,16 @@ a {
   flex: 1;
   display: flex;
   align-items: center;
-  background: #f5f5f5;
-  border-radius: 8px;
-  padding: 0.6rem 1.2rem;
-  gap: 0.8rem;
-  max-width: 500px;
-  margin: 0 2rem;
-  border: 1px solid transparent;
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  gap: 0.75rem;
+  max-width: 700px;
   transition: all 0.3s ease;
 }
 
 .navbar-search:focus-within {
-  background: white;
   border-color: #1b4332;
   box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
 }
@@ -821,7 +802,7 @@ a {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #1b4332;
+  color: #666;
   padding: 0;
   display: flex;
   align-items: center;
@@ -830,11 +811,140 @@ a {
 }
 
 .navbar-search-btn:hover {
-  color: #2d6a4f;
+  color: #1b4332;
 }
 
 .navbar-search-btn svg {
   display: block;
+}
+
+/* Right: Action Buttons */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.navbar-action-btn {
+  background: transparent;
+  border: none;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem;
+}
+
+.navbar-action-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  display: block;
+}
+
+.navbar-action-btn:hover {
+  color: #1b4332;
+}
+
+.action-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: currentColor;
+}
+
+.cart-btn {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #d32f2f;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid white;
+}
+
+/* Categories Navigation Bar */
+.navbar-categories {
+  background: #f8f8f8;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar-categories .navbar-container {
+  padding: 0;
+  gap: 0;
+  height: auto;
+}
+
+.categories-menu-btn {
+  background: #1b4332;
+  color: white;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.categories-menu-btn:hover {
+  background: #2d6a4f;
+}
+
+.categories-menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.categories-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categories-links::-webkit-scrollbar {
+  display: none;
+}
+
+.category-link {
+  padding: 0.9rem 1.5rem;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+}
+
+.category-link:hover {
+  color: #1b4332;
+  background: #ffffff;
+  border-bottom-color: #1b4332;
 }
 
 /* Right: Icons */
@@ -896,78 +1006,7 @@ a {
   border: 2px solid white;
 }
 
-.icon-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-top: 2px;
-}
 
-/* Location Info Bar */
-.navbar-info {
-  background: #f9f9f9;
-  border-bottom: 1px solid #e8e8e8;
-  padding: 0.6rem 0;
-  font-size: 0.85rem;
-  color: #666;
-}
-
-.navbar-info .navbar-container {
-  height: auto;
-  padding: 0.6rem 1rem;
-}
-
-.location-info {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: #666;
-}
-
-.location-info svg {
-  color: #1b4332;
-}
-
-/* Categories Bar */
-.navbar-categories {
-  background: white;
-  border-bottom: 1px solid #e8e8e8;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  position: sticky;
-  top: 70px;
-  z-index: 99;
-}
-
-.navbar-categories .navbar-container {
-  border-radius: 0;
-  display: flex;
-  gap: 0;
-  flex-wrap: nowrap;
-  height: auto;
-}
-
-.category-item {
-  flex: 0 0 auto;
-  padding: 1rem 1.5rem;
-  text-decoration: none;
-  color: #666;
-  font-size: 0.95rem;
-  border-bottom: 3px solid transparent;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  font-weight: 500;
-}
-
-.category-item.active,
-.category-item:first-child {
-  color: #1b4332;
-  border-bottom-color: #1b4332;
-}
-
-.category-item:hover {
-  color: #1b4332;
-  border-bottom-color: #1b4332;
-}
 
 /* Mobile Sidebar */
 .navbar-overlay {
@@ -976,7 +1015,7 @@ a {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 999;
 }
 
@@ -984,10 +1023,244 @@ a {
   position: fixed;
   top: 0;
   height: 100vh;
-  width: 300px;
+  width: 320px;
   background: white;
   overflow-y: auto;
   z-index: 1001;
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-sidebar.sidebar-ar {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.navbar-sidebar.sidebar-ar.open {
+  transform: translateX(0);
+}
+
+.navbar-sidebar.sidebar-en {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.navbar-sidebar.sidebar-en.open {
+  transform: translateX(0);
+}
+
+.navbar-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  color: white;
+}
+
+.sidebar-brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.sidebar-close {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar-search {
+  padding: 1rem;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.sidebar-search form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sidebar-search input {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  padding: 0.7rem;
+  border-radius: 4px;
+  outline: none;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.sidebar-search input:focus {
+  border-color: #1b4332;
+  box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.1);
+}
+
+.sidebar-search button {
+  background: #1b4332;
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.sidebar-search button:hover {
+  background: #2d6a4f;
+}
+
+.sidebar-search svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-menu a {
+  display: block;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.sidebar-menu a:hover {
+  background: #f8f8f8;
+  color: #1b4332;
+  padding-left: 2rem;
+}
+
+.sidebar-section-title {
+  padding: 1rem 1.5rem !important;
+  font-weight: 600;
+  color: #1b4332;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #f5f5f5 !important;
+  border-bottom: 2px solid #e0e0e0 !important;
+}
+
+.sidebar-divider {
+  height: 8px;
+  background: #f5f5f5 !important;
+  border: none !important;
+}
+
+/* Responsive Design for Navbar */
+@media (max-width: 1024px) {
+  .navbar-container {
+    padding: 0.8rem 1.5rem;
+  }
+
+  .navbar-search {
+    max-width: 400px;
+  }
+
+  .categories-links {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0.6rem 1rem;
+    gap: 1rem;
+  }
+
+  .navbar-location {
+    display: none;
+  }
+
+  .navbar-search {
+    max-width: 300px;
+  }
+
+  .action-label {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 1rem;
+  }
+
+  .categories-menu-btn {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .category-link {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .logo-brand {
+    font-size: 1.2rem;
+  }
+
+  .navbar-search {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 0.75rem;
+  }
+
+  .navbar-action-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .categories-menu-btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .categories-menu-btn span {
+    display: none;
+  }
+
+  .category-link {
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+.navbar-sidebar {
   transition: transform 0.3s ease;
   box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
 }
