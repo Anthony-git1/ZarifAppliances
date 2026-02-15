@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Home() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { language, t } = useLanguage();
 
   useEffect(() => {
     fetch('/api/categories')
@@ -21,15 +23,15 @@ export default function Home() {
   return (
     <div className="home">
       <header className="header">
-        <h1>ظريف للأجهزة الكهربائية</h1>
-        <p>تصفح أحدث الأجهزة الكهربائية</p>
+        <h1>{t('companyName')}</h1>
+        <p>{language === 'ar' ? 'تصفح أحدث الأجهزة الكهربائية' : 'Browse the latest home appliances'}</p>
       </header>
 
       <main>
         <section className="categories-section">
-          <h2>الفئات</h2>
+          <h2>{t('categories')}</h2>
           {loading ? (
-            <p>جاري التحميل...</p>
+            <p>{t('loading')}</p>
           ) : (
             <div className="categories-grid">
               {categories.map((cat) => (
@@ -38,7 +40,7 @@ export default function Home() {
                   to={`/c/${cat.slug}`}
                   className="category-card"
                 >
-                  <h3>{cat.name_ar}</h3>
+                  <h3>{language === 'ar' ? cat.name_ar : cat.name_en}</h3>
                 </Link>
               ))}
             </div>

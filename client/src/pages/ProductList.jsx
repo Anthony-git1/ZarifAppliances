@@ -61,14 +61,14 @@ export default function ProductList() {
 
       <main>
         <aside className="filters">
-          <h3>المرشحات</h3>
+          <h3>{t('filters')}</h3>
 
           <div className="filter-group">
-            <label htmlFor="search">بحث</label>
+            <label htmlFor="search">{t('search')}</label>
             <input
               id="search"
               type="text"
-              placeholder="ابحث..."
+              placeholder={t('searchPlaceholder')}
               defaultValue={q}
               onChange={(e) => {
                 const params = new URLSearchParams(searchParams);
@@ -83,7 +83,7 @@ export default function ProductList() {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="brand">العلامة التجارية</label>
+            <label htmlFor="brand">{t('brand')}</label>
             <select
               id="brand"
               value={brand}
@@ -97,7 +97,7 @@ export default function ProductList() {
                 handleFilterChange(params);
               }}
             >
-              <option value="">الكل</option>
+              <option value="">{t('allProducts')}</option>
               {brands.map((b) => (
                 <option key={b} value={b}>
                   {b}
@@ -107,7 +107,7 @@ export default function ProductList() {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="minPrice">أقل سعر</label>
+            <label htmlFor="minPrice">{t('minPrice')}</label>
             <input
               id="minPrice"
               type="number"
@@ -126,7 +126,7 @@ export default function ProductList() {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="maxPrice">أقصى سعر</label>
+            <label htmlFor="maxPrice">{t('maxPrice')}</label>
             <input
               id="maxPrice"
               type="number"
@@ -147,9 +147,9 @@ export default function ProductList() {
 
         <section className="products">
           {loading ? (
-            <p>جاري التحميل...</p>
+            <p>{t('loading')}</p>
           ) : products.length === 0 ? (
-            <p>لا توجد منتجات</p>
+            <p>{t('noProductsFound')}</p>
           ) : (
             <div className="products-grid">
               {products.map((product) => (
