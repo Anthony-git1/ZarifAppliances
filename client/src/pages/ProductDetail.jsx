@@ -1,16 +1,19 @@
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../contexts/LanguageContext';
+import BackButton from '../components/BackButton';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { language, t } = useLanguage();
 
-  useEffect(() => {
+  useEffect(() =>
     fetch(`/api/products/${id}`)
       .then((res) => {
-        if (!res.ok) throw new Error('Product not found');
+        if (!res.ok) throw new Error(t('productNotFound'));
         return res.json();
       })
       .then((data) => {
@@ -21,19 +24,20 @@ export default function ProductDetail() {
         setError(err.message);
         setLoading(false);
       });
-  }, [id]);
+  }, [id, t]);
 
-  if (loading) return <div className="loading">جاري التحميل...</div>;
-  if (error) return <div className="error">خطأ: {error}</div>;
-  if (!product) return <div className="error">المنتج غير موجود</div>;
+  if (loading) return <div className="loading">{t('loading')}</div>;
+  if (error) return <div className="error">{t('error')}: {error}</div>;
+  if (!product) return <div className="error">{t('productNotFound')}</div>;
 
-  const firstVariant = product.variants?.[0];
+  const productName = language === 'ar' ? product.name_ar : product.name_en;
+  const productDescription = language === 'ar' ? product.description_ar : product.description_en;
 
   return (
     <div className="product-detail-page">
-      <header className="header">
-        <h1>{product.name_ar}</h1>
-      </header>
+      <div className="page-container">
+        <BackButton />
+      </div>
 
       <main className="product-detail">
         <section className="images">

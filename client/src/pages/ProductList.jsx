@@ -1,6 +1,8 @@
 import { useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
+import BackButton from '../components/BackButton';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function ProductList() {
   const { slug } = useParams();
@@ -8,6 +10,7 @@ export default function ProductList() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [brands, setBrands] = useState([]);
+  const { t } = useLanguage();
 
   const category = searchParams.get('category') || slug;
   const brand = searchParams.get('brand') || '';
@@ -48,8 +51,12 @@ export default function ProductList() {
 
   return (
     <div className="product-list-page">
+      <div className="page-container">
+        <BackButton />
+      </div>
+
       <header className="header">
-        <h1>المنتجات</h1>
+        <h1>{t('products')}</h1>
       </header>
 
       <main>
