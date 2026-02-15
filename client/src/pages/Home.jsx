@@ -20,6 +20,11 @@ export default function Home() {
 
   return (
     <div className="home">
+      <header className="header">
+        <h1>ظريف للأجهزة الكهربائية</h1>
+        <p>تصفح أحدث الأجهزة الكهربائية</p>
+      </header>
+
       <main>
         <section className="categories-section">
           <h2>الفئات</h2>
