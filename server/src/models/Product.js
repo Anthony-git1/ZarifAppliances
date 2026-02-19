@@ -5,7 +5,7 @@ const variantSchema = new mongoose.Schema(
     sku: { type: String, required: true },
     color: String,
     capacity: String,
-    price: { type: Number, required: true }, // integers (piastres)
+    price: { type: Number, required: true }, // integers (EGP)
     compareAtPrice: Number,
     stockQty: { type: Number, default: 0 },
     status: { type: String, enum: ['active', 'inactive'], default: 'active' },
@@ -17,8 +17,10 @@ const productSchema = new mongoose.Schema(
   {
     categorySlug: { type: String, required: true },
     name_ar: { type: String, required: true },
+    name_en: String,
     brand: String,
     description_ar: String,
+    description_en: String,
     images: [String],
     attributes: mongoose.Schema.Types.Mixed, // free-form object
     variants: [variantSchema],

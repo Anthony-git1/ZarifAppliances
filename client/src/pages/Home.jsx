@@ -35,7 +35,11 @@ export default function Home() {
                   to={`/c/${cat.slug}`}
                   className="category-card"
                 >
-                  <h3>{language === 'ar' ? cat.name_ar : cat.name_en}</h3>
+                  <h3>
+                    {language === 'ar'
+                      ? (cat.name_ar || cat.name_en)
+                      : (cat.name_en || cat.name_ar)}
+                  </h3>
                 </Link>
               ))}
             </div>

@@ -2,8 +2,10 @@
   {
     "categorySlug": "refrigerators",
     "name_ar": "ثلاجة كريازي 2 درج",
+    "name_en": "Kiriazi Refrigerator 2-Drawer",
     "brand": "Krypton",
     "description_ar": "ثلاجة موفرة للطاقة مع تبريد فعال وتصميم عصري",
+    "description_en": "Energy-efficient refrigerator with effective cooling and a modern design.",
     "images": [],
     "attributes": {
       "الحجم": "600L",
@@ -14,8 +16,8 @@
         "sku": "KRY-FRIDGE-001",
         "color": "أبيض",
         "capacity": "600L",
-        "price": 850000,
-        "compareAtPrice": 950000,
+        "price": 8500,
+        "compareAtPrice": 9500,
         "stockQty": 5,
         "status": "active"
       }
@@ -24,8 +26,10 @@
   {
     "categorySlug": "refrigerators",
     "name_ar": "ثلاجة إينوكس 3 درج",
+    "name_en": "Inox Refrigerator 3-Drawer",
     "brand": "Inox",
     "description_ar": "ثلاجة فضي مع تقنية حفظ الطعام المتقدمة",
+    "description_en": "Silver refrigerator with advanced food preservation technology.",
     "images": [],
     "attributes": {
       "الحجم": "650L",
@@ -36,8 +40,8 @@
         "sku": "INX-FRIDGE-002",
         "color": "فضي",
         "capacity": "650L",
-        "price": 920000,
-        "compareAtPrice": 1050000,
+        "price": 9200,
+        "compareAtPrice": 10500,
         "stockQty": 3,
         "status": "active"
       }
@@ -46,8 +50,10 @@
   {
     "categorySlug": "washing-machines",
     "name_ar": "غسالة بيكو 7 كجم",
+    "name_en": "Beko Washing Machine 7kg",
     "brand": "Beko",
     "description_ar": "غسالة أوتوماتيك بكفاءة عالية",
+    "description_en": "High-efficiency automatic washing machine.",
     "images": [],
     "attributes": {
       "السعة": "7 كجم",
@@ -58,8 +64,8 @@
         "sku": "BKO-WASH-003",
         "color": "أبيض",
         "capacity": "7kg",
-        "price": 450000,
-        "compareAtPrice": 520000,
+        "price": 4500,
+        "compareAtPrice": 5200,
         "stockQty": 8,
         "status": "active"
       }
@@ -68,8 +74,10 @@
   {
     "categorySlug": "washing-machines",
     "name_ar": "غسالة آريستون 8 كجم",
+    "name_en": "Ariston Washing Machine 8kg",
     "brand": "Ariston",
     "description_ar": "غسالة توشيبا مع تكنولوجيا توفير المياه",
+    "description_en": "Automatic washing machine with water-saving technology.",
     "images": [],
     "attributes": {
       "السعة": "8 كجم",
@@ -80,8 +88,8 @@
         "sku": "ARS-WASH-004",
         "color": "أبيض",
         "capacity": "8kg",
-        "price": 480000,
-        "compareAtPrice": 550000,
+        "price": 4800,
+        "compareAtPrice": 5500,
         "stockQty": 6,
         "status": "active"
       }
@@ -90,8 +98,10 @@
   {
     "categorySlug": "air-conditioners",
     "name_ar": "مكيف فريش 1.5 حصان",
+    "name_en": "Fresh Air Conditioner 1.5 HP",
     "brand": "Fresh",
     "description_ar": "مكيف هواء بارد وبارد وموفر للطاقة",
+    "description_en": "Cool-only air conditioner with energy-saving performance.",
     "images": [],
     "attributes": {
       "الحجم": "1.5 حصان",
@@ -102,8 +112,8 @@
         "sku": "FRS-AC-005",
         "color": "أبيض",
         "capacity": "1.5HP",
-        "price": 650000,
-        "compareAtPrice": 750000,
+        "price": 6500,
+        "compareAtPrice": 7500,
         "stockQty": 4,
         "status": "active"
       }
@@ -112,8 +122,10 @@
   {
     "categorySlug": "air-conditioners",
     "name_ar": "مكيف يورك 2 حصان",
+    "name_en": "York Air Conditioner 2 HP",
     "brand": "York",
     "description_ar": "مكيف انفرتر بكفاءة تبريد عالية",
+    "description_en": "Inverter air conditioner with high cooling efficiency.",
     "images": [],
     "attributes": {
       "الحجم": "2 حصان",
@@ -124,8 +136,8 @@
         "sku": "YRK-AC-006",
         "color": "أبيض",
         "capacity": "2HP",
-        "price": 850000,
-        "compareAtPrice": 950000,
+        "price": 8500,
+        "compareAtPrice": 9500,
         "stockQty": 2,
         "status": "active"
       }
@@ -134,8 +146,10 @@
   {
     "categorySlug": "ovens",
     "name_ar": "فرن كهربائي بيكو 60 لتر",
+    "name_en": "Beko Electric Oven 60L",
     "brand": "Beko",
     "description_ar": "فرن كهربائي مع مروحة تقليب الهواء",
+    "description_en": "Electric oven with convection fan for even cooking.",
     "images": [],
     "attributes": {
       "السعة": "60L",
@@ -146,8 +160,8 @@
         "sku": "BKO-OVEN-007",
         "color": "أسود",
         "capacity": "60L",
-        "price": 320000,
-        "compareAtPrice": 380000,
+        "price": 3200,
+        "compareAtPrice": 3800,
         "stockQty": 7,
         "status": "active"
       }
@@ -156,8 +170,10 @@
   {
     "categorySlug": "ovens",
     "name_ar": "فرن مايكروويف إينوكس 25 لتر",
+    "name_en": "Inox Microwave Oven 25L",
     "brand": "Inox",
     "description_ar": "فرن مايكروويف ديجيتال مع عدة وظائف",
+    "description_en": "Digital microwave oven with multiple cooking functions.",
     "images": [],
     "attributes": {
       "السعة": "25L",
@@ -168,8 +184,8 @@
         "sku": "INX-MICRO-008",
         "color": "أسود",
         "capacity": "25L",
-        "price": 180000,
-        "compareAtPrice": 220000,
+        "price": 1800,
+        "compareAtPrice": 2200,
         "stockQty": 10,
         "status": "active"
       }
@@ -178,8 +194,10 @@
   {
     "categorySlug": "fans",
     "name_ar": "مروحة شرقية 18 بوصة",
+    "name_en": "Sharqia Fan 18-inch",
     "brand": "Sharqia",
     "description_ar": "مروحة أرضية بقوة عالية وسهلة الاستخدام",
+    "description_en": "High-power floor fan that is easy to use.",
     "images": [],
     "attributes": {
       "الحجم": "18 بوصة",
@@ -190,8 +208,8 @@
         "sku": "SHR-FAN-009",
         "color": "أسود",
         "capacity": "18in",
-        "price": 95000,
-        "compareAtPrice": 120000,
+        "price": 950,
+        "compareAtPrice": 1200,
         "stockQty": 15,
         "status": "active"
       }
@@ -200,8 +218,10 @@
   {
     "categorySlug": "fans",
     "name_ar": "مروحة سقفية بيكو 4 شفرة",
+    "name_en": "Beko Ceiling Fan 4-Blade",
     "brand": "Beko",
     "description_ar": "مروحة سقف بتصميم عصري وهادئة",
+    "description_en": "Modern and quiet ceiling fan with 4 blades.",
     "images": [],
     "attributes": {
       "عدد الشفرات": "4",
@@ -212,9 +232,153 @@
         "sku": "BKO-CFAN-010",
         "color": "أبيض",
         "capacity": "4blades",
-        "price": 220000,
-        "compareAtPrice": 280000,
+        "price": 2200,
+        "compareAtPrice": 2800,
         "stockQty": 9,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "microwaves",
+    "name_ar": "ميكروويف شارب 34 لتر",
+    "name_en": "Sharp Microwave 34L",
+    "brand": "Sharp",
+    "description_ar": "ميكروويف ديجيتال بخواص إذابة وتسخين سريع",
+    "description_en": "Digital microwave with defrost and quick heating modes.",
+    "images": [],
+    "attributes": {
+      "السعة": "34L",
+      "القدرة": "1100W"
+    },
+    "variants": [
+      {
+        "sku": "SHP-MW-011",
+        "color": "أسود",
+        "capacity": "34L",
+        "price": 2600,
+        "compareAtPrice": 3100,
+        "stockQty": 12,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "microwaves",
+    "name_ar": "ميكروويف تورنيدو 28 لتر",
+    "name_en": "Tornado Microwave 28L",
+    "brand": "Tornado",
+    "description_ar": "ميكروويف عملي بتحكم رقمي وبرامج جاهزة",
+    "description_en": "Practical microwave with digital controls and preset programs.",
+    "images": [],
+    "attributes": {
+      "السعة": "28L",
+      "القدرة": "900W"
+    },
+    "variants": [
+      {
+        "sku": "TRN-MW-012",
+        "color": "فضي",
+        "capacity": "28L",
+        "price": 2100,
+        "compareAtPrice": 2550,
+        "stockQty": 10,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "cookers-ovens",
+    "name_ar": "بوتاجاز فريش 5 شعلة",
+    "name_en": "Fresh Cooker 5 Burners",
+    "brand": "Fresh",
+    "description_ar": "بوتاجاز ستانلس مع فرن واسع وإشعال ذاتي",
+    "description_en": "Stainless steel cooker with spacious oven and auto-ignition.",
+    "images": [],
+    "attributes": {
+      "عدد الشعلات": "5",
+      "الخامة": "ستانلس"
+    },
+    "variants": [
+      {
+        "sku": "FRS-CKR-013",
+        "color": "فضي",
+        "capacity": "90cm",
+        "price": 7800,
+        "compareAtPrice": 8600,
+        "stockQty": 4,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "cookers-ovens",
+    "name_ar": "فرن بلت إن أريستون 70 لتر",
+    "name_en": "Ariston Built-in Oven 70L",
+    "brand": "Ariston",
+    "description_ar": "فرن كهربائي مدمج بعدة برامج للطهي",
+    "description_en": "Built-in electric oven with multiple cooking programs.",
+    "images": [],
+    "attributes": {
+      "السعة": "70L",
+      "الطاقة": "2500W"
+    },
+    "variants": [
+      {
+        "sku": "ARS-OVN-014",
+        "color": "أسود",
+        "capacity": "70L",
+        "price": 6400,
+        "compareAtPrice": 7200,
+        "stockQty": 5,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "small-appliances",
+    "name_ar": "خلاط مولينكس 1.5 لتر",
+    "name_en": "Moulinex Blender 1.5L",
+    "brand": "Moulinex",
+    "description_ar": "خلاط قوي للاستخدام اليومي مع سرعات متعددة",
+    "description_en": "Powerful blender for daily use with multiple speed settings.",
+    "images": [],
+    "attributes": {
+      "السعة": "1.5L",
+      "القدرة": "700W"
+    },
+    "variants": [
+      {
+        "sku": "MLX-SM-015",
+        "color": "أبيض",
+        "capacity": "1.5L",
+        "price": 980,
+        "compareAtPrice": 1250,
+        "stockQty": 20,
+        "status": "active"
+      }
+    ]
+  },
+  {
+    "categorySlug": "small-appliances",
+    "name_ar": "غلاية كهربائية كينوود 1.7 لتر",
+    "name_en": "Kenwood Electric Kettle 1.7L",
+    "brand": "Kenwood",
+    "description_ar": "غلاية ستانلس سريعة الغليان مع إيقاف تلقائي",
+    "description_en": "Fast-boil stainless steel kettle with auto shut-off.",
+    "images": [],
+    "attributes": {
+      "السعة": "1.7L",
+      "القدرة": "2200W"
+    },
+    "variants": [
+      {
+        "sku": "KNW-SM-016",
+        "color": "ستانلس",
+        "capacity": "1.7L",
+        "price": 850,
+        "compareAtPrice": 1100,
+        "stockQty": 18,
         "status": "active"
       }
     ]

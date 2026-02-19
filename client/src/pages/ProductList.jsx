@@ -9,13 +9,21 @@ export default function ProductList() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [brands, setBrands] = useState([]);
-  const { t } = useLanguage();
+  const [categories, setCategories] = useState([]);
+  const { language, t } = useLanguage();
 
   const category = searchParams.get('category') || slug;
   const brand = searchParams.get('brand') || '';
   const minPrice = searchParams.get('minPrice') || '';
   const maxPrice = searchParams.get('maxPrice') || '';
   const q = searchParams.get('q') || '';
+
+  useEffect(() => {
+    fetch('/api/categories')
+      .then((res) => res.json())
+      .then((data) => setCategories(data || []))
+      .catch((err) => console.error(err));
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -48,13 +56,34 @@ export default function ProductList() {
     setSearchParams(newParams);
   };
 
+  const formatSlug = (value) =>
+    value
+      ? value
+          .split('-')
+          .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+          .join(' ')
+      : '';
+
+  const currentCategory = category
+    ? categories.find((cat) => cat.slug === category)
+    : null;
+
+  const categoryTitle = currentCategory
+    ? (
+      language === 'ar'
+        ? (currentCategory.name_ar || currentCategory.name_en || formatSlug(category))
+        : (currentCategory.name_en || currentCategory.name_ar || formatSlug(category))
+    )
+    : (category ? formatSlug(category) : t('products'));
+
   return (
     <div className="product-list-page">
       <header className="header">
-        <h1>{t('products')}</h1>
+        <h1>{categoryTitle}</h1>
+        <p>{category ? t('categoryExpectations') : t('productsExpectations')}</p>
       </header>
 
-      <main>
+      <main className="product-list-main">
         <aside className="filters">
           <h3>{t('filters')}</h3>
 
@@ -106,12 +135,20 @@ export default function ProductList() {
             <input
               id="minPrice"
               type="number"
+              min="0"
+              step="1"
               placeholder="0"
               defaultValue={minPrice}
               onChange={(e) => {
                 const params = new URLSearchParams(searchParams);
-                if (e.target.value) {
-                  params.set('minPrice', e.target.value);
+                const value = e.target.value;
+                if (value) {
+                  params.set('minPrice', value);
+                  const currentMax = Number.parseInt(params.get('maxPrice') || '', 10);
+                  const currentMin = Number.parseInt(value, 10);
+                  if (!Number.isNaN(currentMax) && !Number.isNaN(currentMin) && currentMin > currentMax) {
+                    params.set('maxPrice', value);
+                  }
                 } else {
                   params.delete('minPrice');
                 }
@@ -125,12 +162,20 @@ export default function ProductList() {
             <input
               id="maxPrice"
               type="number"
+              min="0"
+              step="1"
               placeholder="999999"
               defaultValue={maxPrice}
               onChange={(e) => {
                 const params = new URLSearchParams(searchParams);
-                if (e.target.value) {
-                  params.set('maxPrice', e.target.value);
+                const value = e.target.value;
+                if (value) {
+                  params.set('maxPrice', value);
+                  const currentMin = Number.parseInt(params.get('minPrice') || '', 10);
+                  const currentMax = Number.parseInt(value, 10);
+                  if (!Number.isNaN(currentMin) && !Number.isNaN(currentMax) && currentMax < currentMin) {
+                    params.set('minPrice', value);
+                  }
                 } else {
                   params.delete('maxPrice');
                 }

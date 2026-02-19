@@ -2,6 +2,23 @@ const express = require('express');
 const router = express.Router();
 const Product = require('../models/Product');
 
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const parsePriceToEgp = (value) => {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+
+  const normalized = String(value).trim().replace(',', '.');
+  const parsed = Number.parseFloat(normalized);
+
+  if (Number.isNaN(parsed)) {
+    return null;
+  }
+
+  return Math.round(parsed);
+};
+
 // GET /api/products
 router.get('/', async (req, res) => {
   try {
@@ -19,22 +36,53 @@ router.get('/', async (req, res) => {
     }
 
     // Price range filter (on variants)
-    if (minPrice || maxPrice) {
+    const minPriceEgp = parsePriceToEgp(minPrice);
+    const maxPriceEgp = parsePriceToEgp(maxPrice);
+    let minBound = minPriceEgp;
+    let maxBound = maxPriceEgp;
+
+    if (
+      minBound !== null &&
+      maxBound !== null &&
+      minBound > maxBound
+    ) {
+      [minBound, maxBound] = [maxBound, minBound];
+    }
+
+    if (minBound !== null || maxBound !== null) {
       filter.variants = { $elemMatch: {} };
-      if (minPrice) {
-        filter.variants.$elemMatch.price = { $gte: parseInt(minPrice, 10) };
+      if (minBound !== null) {
+        filter.variants.$elemMatch.price = { $gte: minBound };
       }
-      if (maxPrice) {
+      if (maxBound !== null) {
         if (!filter.variants.$elemMatch.price) {
           filter.variants.$elemMatch.price = {};
         }
-        filter.variants.$elemMatch.price.$lte = parseInt(maxPrice, 10);
+        filter.variants.$elemMatch.price.$lte = maxBound;
       }
     }
 
-    // Text search (optional q parameter)
+    // Smart partial search (optional q parameter)
     if (q) {
-      filter.$text = { $search: q };
+      const searchableFields = ['name_ar', 'name_en', 'brand', 'description_ar', 'description_en'];
+      const tokens = String(q)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      if (tokens.length > 0) {
+        const tokenClauses = tokens.map((token) => {
+          const regex = new RegExp(escapeRegExp(token), 'i');
+          return {
+            $or: searchableFields.map((field) => ({ [field]: regex })),
+          };
+        });
+
+        if (!filter.$and) {
+          filter.$and = [];
+        }
+        filter.$and.push(...tokenClauses);
+      }
     }
 
     const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);

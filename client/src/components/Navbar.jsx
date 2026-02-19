@@ -7,6 +7,14 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState([]);
+  const fallbackCategories = [
+    { _id: 'dummy-1', slug: 'refrigerators', name_en: 'Refrigerators', name_ar: 'ثلاجات' },
+    { _id: 'dummy-2', slug: 'washing-machines', name_en: 'Washing Machines', name_ar: 'غسالات' },
+    { _id: 'dummy-3', slug: 'air-conditioners', name_en: 'Air Conditioners', name_ar: 'مكيفات' },
+    { _id: 'dummy-4', slug: 'microwaves', name_en: 'Microwaves', name_ar: 'ميكروويف' },
+    { _id: 'dummy-5', slug: 'cookers-ovens', name_en: 'Cookers & Ovens', name_ar: 'بوتاجازات وأفران' },
+    { _id: 'dummy-6', slug: 'small-appliances', name_en: 'Small Appliances', name_ar: 'أجهزة منزلية صغيرة' },
+  ];
   const navigate = useNavigate();
   const location = useLocation();
   const { language, toggleLanguage, t } = useLanguage();
@@ -32,6 +40,7 @@ export default function Navbar() {
   };
 
   const showBackButton = location.pathname !== '/';
+  const displayedCategories = categories.length > 0 ? categories : fallbackCategories;
 
   return (
     <>
@@ -44,14 +53,6 @@ export default function Navbar() {
             <Link to="/" className="navbar-logo">
               <span className="logo-brand">ZARIF</span>
             </Link>
-            
-            <div className="navbar-location">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>{t('deliveringTo')}: Cairo</span>
-            </div>
           </div>
 
           {/* Center Section: Search Bar */}
@@ -130,13 +131,15 @@ export default function Navbar() {
           </button>
 
           <div className="categories-links">
-            {categories.map((cat) => (
+            {displayedCategories.map((cat) => (
               <Link
-                key={cat._id}
+                key={cat._id || cat.slug}
                 to={`/c/${cat.slug}`}
                 className="category-link"
               >
-                {language === 'ar' ? cat.name_ar : cat.name_en}
+                {language === 'ar'
+                  ? (cat.name_ar || cat.name_en)
+                  : (cat.name_en || cat.name_ar)}
               </Link>
             ))}
           </div>
@@ -184,14 +187,20 @@ export default function Navbar() {
                   {t('home')}
                 </Link>
               </li>
-              <li className="sidebar-section-title">{t('categories')}</li>
-              {categories.map((cat) => (
-                <li key={cat._id}>
-                  <Link to={`/c/${cat.slug}`} onClick={closeMenu}>
-                    {language === 'ar' ? cat.name_ar : cat.name_en}
-                  </Link>
-                </li>
-              ))}
+              <li className="sidebar-categories-group">
+                <span className="sidebar-section-title">{t('categories')}</span>
+                <ul className="sidebar-subcategories">
+                  {displayedCategories.map((cat) => (
+                    <li key={cat._id || cat.slug}>
+                      <Link to={`/c/${cat.slug}`} onClick={closeMenu}>
+                        {language === 'ar'
+                          ? (cat.name_ar || cat.name_en)
+                          : (cat.name_en || cat.name_ar)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
               <li className="sidebar-divider"></li>
               <li>
                 <Link to="/wishlist" onClick={closeMenu}>

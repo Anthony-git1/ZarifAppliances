@@ -8,11 +8,12 @@ const Product = require('../models/Product');
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/zarif-appliances';
 
 const categories = [
-  { name_ar: 'ثلاجات', slug: 'refrigerators' },
-  { name_ar: 'غسالات', slug: 'washing-machines' },
-  { name_ar: 'مكيفات', slug: 'air-conditioners' },
-  { name_ar: 'أفران', slug: 'ovens' },
-  { name_ar: 'مراوح', slug: 'fans' },
+  { name_ar: 'ثلاجات', name_en: 'Refrigerators', slug: 'refrigerators' },
+  { name_ar: 'غسالات', name_en: 'Washing Machines', slug: 'washing-machines' },
+  { name_ar: 'مكيفات', name_en: 'Air Conditioners', slug: 'air-conditioners' },
+  { name_ar: 'ميكروويف', name_en: 'Microwaves', slug: 'microwaves' },
+  { name_ar: 'بوتاجازات وأفران', name_en: 'Cookers & Ovens', slug: 'cookers-ovens' },
+  { name_ar: 'أجهزة منزلية صغيرة', name_en: 'Small Appliances', slug: 'small-appliances' },
 ];
 
 async function seed() {

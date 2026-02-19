@@ -8,6 +8,7 @@ export default function ProductDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { language, t } = useLanguage();
+  const numberFormatter = new Intl.NumberFormat(language === 'ar' ? 'ar-EG' : 'en-US');
 
   useEffect(() => {
     fetch(`/api/products/${id}`)
@@ -29,8 +30,50 @@ export default function ProductDetail() {
   if (error) return <div className="error">{t('error')}: {error}</div>;
   if (!product) return <div className="error">{t('productNotFound')}</div>;
 
-  const productName = language === 'ar' ? product.name_ar : product.name_en;
-  const productDescription = language === 'ar' ? product.description_ar : product.description_en;
+  const productName = language === 'ar'
+    ? (product.name_ar || product.name_en)
+    : (product.name_en || product.name_ar);
+  const productDescription = language === 'ar'
+    ? (product.description_ar || product.description_en)
+    : (product.description_en || product.description_ar);
+
+  const specKeyPairs = {
+    'الحجم': 'Size',
+    'اللون': 'Color',
+    'السعة': 'Capacity',
+    'النوع': 'Type',
+    'الطاقة': 'Power',
+    'القدرة': 'Power',
+    'عدد الشفرات': 'Blade Count',
+    'عدد الشعلات': 'Burner Count',
+    'الخامة': 'Material',
+  };
+
+  const specValuePairs = {
+    'أبيض': 'White',
+    'أسود': 'Black',
+    'فضي': 'Silver',
+    'ستانلس': 'Stainless Steel',
+    'أمامي': 'Front Load',
+    'شباك': 'Window',
+    'سبليت': 'Split',
+    'سقفية': 'Ceiling',
+    'أرضية': 'Floor',
+    'مايكروويف': 'Microwave',
+  };
+
+  const translateByLanguage = (value, pairs) => {
+    if (typeof value !== 'string') return value;
+    if (language === 'en') {
+      return pairs[value] || value;
+    }
+
+    const reverseMatch = Object.entries(pairs).find(([, enValue]) => enValue === value);
+    return reverseMatch ? reverseMatch[0] : value;
+  };
+
+  const localizeSpecKey = (key) => translateByLanguage(key, specKeyPairs);
+  const localizeSpecValue = (value) => translateByLanguage(value, specValuePairs);
 
   return (
     <div className="product-detail-page">
@@ -56,7 +99,7 @@ export default function ProductDetail() {
               <ul>
                 {Object.entries(product.attributes).map(([key, value]) => (
                   <li key={key}>
-                    <strong>{key}:</strong> {value}
+                    <strong>{localizeSpecKey(key)}:</strong> {localizeSpecValue(value)}
                   </li>
                 ))}
               </ul>
@@ -69,14 +112,16 @@ export default function ProductDetail() {
               <div className="variants-list">
                 {product.variants.map((variant, idx) => (
                   <div key={idx} className="variant-card">
-                    {variant.color && <p>{language === 'ar' ? 'اللون' : 'Color'}: {variant.color}</p>}
+                    {variant.color && (
+                      <p>{language === 'ar' ? 'اللون' : 'Color'}: {localizeSpecValue(variant.color)}</p>
+                    )}
                     {variant.capacity && <p>{language === 'ar' ? 'السعة' : 'Capacity'}: {variant.capacity}</p>}
                     <p className="price">
-                      {t('price')}: {(variant.price / 100).toFixed(2)} {language === 'ar' ? 'جنيه' : 'EGP'}
+                      {t('price')}: {numberFormatter.format(variant.price)} {language === 'ar' ? 'جنيه' : 'EGP'}
                     </p>
                     {variant.compareAtPrice && (
                       <p className="compare-price">
-                        {language === 'ar' ? 'السعر الأصلي' : 'Original Price'}: {(variant.compareAtPrice / 100).toFixed(2)} {language === 'ar' ? 'جنيه' : 'EGP'}
+                        {language === 'ar' ? 'السعر الأصلي' : 'Original Price'}: {numberFormatter.format(variant.compareAtPrice)} {language === 'ar' ? 'جنيه' : 'EGP'}
                       </p>
                     )}
                     <p
